@@ -1,65 +1,76 @@
-import Image from "next/image";
-
 export default function Home() {
+  const metrics = [
+    { value: "1,248", label: "Active Users" },
+    { value: "$12.4k", label: "MRR" },
+    { value: "84%", label: "Retention" },
+    { value: "24", label: "New Customers" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-[calc(100vh-48px)] flex flex-col gap-6">
+      {/* Top row: 4 metric cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        {metrics.map((m) => (
+          <div key={m.label} className="bg-white rounded-lg shadow-sm p-5">
+            <div className="text-2xl font-bold">{m.value}</div>
+            <div className="text-sm text-gray-500 mt-1">{m.label}</div>
+          </div>
+        ))}
+      </section>
+
+      {/* Middle: Chart card */}
+      <section className="bg-white rounded-lg shadow-sm p-6">
+        <div className="text-lg font-semibold mb-4">Revenue (30 days)</div>
+        <div className="h-56 w-full flex items-center justify-center">
+          <svg className="w-full h-full" viewBox="0 0 600 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#60a5fa" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="transparent" />
+            <path d="M0,140 L60,120 L120,110 L180,80 L240,90 L300,60 L360,70 L420,50 L480,60 L540,40 L600,30 L600,200 L0,200 Z" fill="url(#g)" />
+            <path d="M0,140 L60,120 L120,110 L180,80 L240,90 L300,60 L360,70 L420,50 L480,60 L540,40 L600,30" fill="none" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            {/* axes */}
+            <line x1="40" y1="10" x2="40" y2="180" stroke="#e6e6e6" />
+            <line x1="40" y1="180" x2="590" y2="180" stroke="#e6e6e6" />
+          </svg>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Bottom: Table card */}
+      <section className="bg-white rounded-lg shadow-sm p-6">
+        <div className="text-lg font-semibold mb-4">Recent Orders</div>
+        <div className="overflow-x-auto">
+          <table className="w-full table-auto text-left">
+            <thead>
+              <tr className="text-sm text-gray-600 border-b">
+                <th className="py-3 pr-6">Order</th>
+                <th className="py-3 pr-6">Customer</th>
+                <th className="py-3 pr-6">Date</th>
+                <th className="py-3 pr-6">Amount</th>
+                <th className="py-3 pr-6">Status</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {[
+                ["#1023", "Acme Co.", "Mar 20, 2026", "$420.00", "Paid"],
+                ["#1022", "Beta LLC", "Mar 18, 2026", "$199.00", "Pending"],
+                ["#1021", "Gamma Inc.", "Mar 16, 2026", "$1,200.00", "Shipped"],
+              ].map((row) => (
+                <tr key={row[0]} className="hover:bg-gray-50">
+                  <td className="py-4 pr-6">{row[0]}</td>
+                  <td className="py-4 pr-6">{row[1]}</td>
+                  <td className="py-4 pr-6">{row[2]}</td>
+                  <td className="py-4 pr-6">{row[3]}</td>
+                  <td className="py-4 pr-6 text-sm text-gray-600">{row[4]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
